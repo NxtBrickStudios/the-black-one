@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Scripts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #3b0a66, #070707 55%);
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            color: #c77dff;
+            text-shadow: 0 0 20px #9d4edd;
+        }
+
+        header p {
+            margin-top: 12px;
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #7b2cbf;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.25);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 35px rgba(199, 125, 255, 0.45);
+        }
+
+        .card h2 {
+            color: #c77dff;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #bbb;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .code-box {
+            background: #050505;
+            border: 1px solid #5a189a;
+            border-radius: 12px;
+            padding: 14px;
+            color: #e0aaff;
+            font-size: 13px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #7b2cbf, #c77dff);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #240046;
+            color: #e0aaff;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Roblox Scripts</h1>
+        <p>Coole Scripts für deine eigenen Roblox-Projekte</p>
+    </header>
+
+    <main class="container">
+
+        <div class="card">
+            <span class="tag">Main Script</span>
+            <h2>Script Hub</h2>
+            <p>Der Haupt-Loader für dein Roblox Script-System.</p>
+
+            <div class="code-box" id="script1">
+loadstring(game:HttpGet("https://deine-domain.de/scripts/main.lua"))()
+            </div>
+
+            <button onclick="copyCode('script1')">Loadstring kopieren</button>
+        </div>
+
+        <div class="card">
+            <span class="tag">Utility</span>
+            <h2>Utility Script</h2>
+            <p>Kleine nützliche Funktionen für dein eigenes Roblox-Spiel.</p>
+
+            <div class="code-box" id="script2">
+loadstring(game:HttpGet("https://deine-domain.de/scripts/utility.lua"))()
+            </div>
+
+            <button onclick="copyCode('script2')">Loadstring kopieren</button>
+        </div>
+
+        <div class="card">
+            <span class="tag">Beta</span>
+            <h2>Beta Script</h2>
+            <p>Neue Funktionen zum Testen in deiner eigenen Umgebung.</p>
+
+            <div class="code-box" id="script3">
+loadstring(game:HttpGet("https://deine-domain.de/scripts/beta.lua"))()
+            </div>
+
+            <button onclick="copyCode('script3')">Loadstring kopieren</button>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Roblox Scripts | Purple Black Design
+    </footer>
+
+    <script>
+        function copyCode(id) {
+            const code = document.getElementById(id).innerText.trim();
+
+            navigator.clipboard.writeText(code).then(() => {
+                alert("Loadstring wurde kopiert!");
+            });
+        }
+    </script>
+
+</body>
+</html>
