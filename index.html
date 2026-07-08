@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roblox Scripts</title>
+    <title>NxtBlack Scripts</title>
 
     <style>
         * {
@@ -15,24 +15,24 @@
 
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at top, #3b0a66, #070707 55%);
-            color: white;
+            background: radial-gradient(circle at top, #3b0a66, #050505 60%);
+            color: #fff;
         }
 
         header {
             text-align: center;
-            padding: 60px 20px 30px;
+            padding: 70px 20px 35px;
         }
 
         header h1 {
-            font-size: 42px;
+            font-size: 46px;
             color: #c77dff;
-            text-shadow: 0 0 20px #9d4edd;
+            text-shadow: 0 0 25px #9d4edd;
         }
 
         header p {
             margin-top: 12px;
-            color: #ccc;
+            color: #cfcfcf;
             font-size: 16px;
         }
 
@@ -46,17 +46,27 @@
         }
 
         .card {
-            background: rgba(20, 20, 20, 0.9);
+            background: rgba(10, 10, 10, 0.92);
             border: 1px solid #7b2cbf;
             border-radius: 18px;
             padding: 25px;
             box-shadow: 0 0 25px rgba(157, 78, 221, 0.25);
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 0 35px rgba(199, 125, 255, 0.45);
+            box-shadow: 0 0 40px rgba(199, 125, 255, 0.45);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #240046;
+            color: #e0aaff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-bottom: 15px;
         }
 
         .card h2 {
@@ -68,6 +78,7 @@
             color: #bbb;
             font-size: 14px;
             margin-bottom: 18px;
+            line-height: 1.5;
         }
 
         .code-box {
@@ -79,6 +90,7 @@
             font-size: 13px;
             overflow-x: auto;
             margin-bottom: 15px;
+            white-space: nowrap;
         }
 
         button {
@@ -90,61 +102,47 @@
             color: white;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         button:hover {
-            opacity: 0.85;
+            opacity: 0.9;
             transform: scale(1.03);
         }
 
         footer {
             text-align: center;
-            padding: 30px 20px;
+            padding: 35px 20px;
             color: #777;
             font-size: 14px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #240046;
-            color: #e0aaff;
-            padding: 5px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            margin-bottom: 15px;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Roblox Scripts</h1>
-        <p>Coole Scripts für deine eigenen Roblox-Projekte</p>
+        <h1>NxtBlack Scripts</h1>
+        <p>Roblox Scripts einfach per Loadstring laden</p>
     </header>
 
     <main class="container">
 
         <div class="card">
-            <span class="tag">Main Script</span>
-            <h2>Script Hub</h2>
-            <p>Der Haupt-Loader für dein Roblox Script-System.</p>
+            <span class="tag">Main Loader</span>
+            <h2>NxtBlack Loader</h2>
+            <p>Der Haupt-Loader für dein Script-System.</p>
 
-            <div class="code-box" id="script1">
-loadstring(game:HttpGet("https://deine-domain.de/scripts/main.lua"))()
-            </div>
+            <div class="code-box" id="script1">loadstring(game:HttpGet("https://nxtblack.vercel.app/loader/"))()</div>
 
             <button onclick="copyCode('script1')">Loadstring kopieren</button>
         </div>
 
         <div class="card">
-            <span class="tag">Utility</span>
-            <h2>Utility Script</h2>
-            <p>Kleine nützliche Funktionen für dein eigenes Roblox-Spiel.</p>
+            <span class="tag">Main Script</span>
+            <h2>Main Script</h2>
+            <p>Lädt die Main-Datei aus deinem Loader-Verzeichnis.</p>
 
-            <div class="code-box" id="script2">
-loadstring(game:HttpGet("https://deine-domain.de/scripts/utility.lua"))()
-            </div>
+            <div class="code-box" id="script2">loadstring(game:HttpGet("https://nxtblack.vercel.app/loader/main.lua"))()</div>
 
             <button onclick="copyCode('script2')">Loadstring kopieren</button>
         </div>
@@ -152,11 +150,9 @@ loadstring(game:HttpGet("https://deine-domain.de/scripts/utility.lua"))()
         <div class="card">
             <span class="tag">Beta</span>
             <h2>Beta Script</h2>
-            <p>Neue Funktionen zum Testen in deiner eigenen Umgebung.</p>
+            <p>Für neue oder experimentelle Funktionen.</p>
 
-            <div class="code-box" id="script3">
-loadstring(game:HttpGet("https://deine-domain.de/scripts/beta.lua"))()
-            </div>
+            <div class="code-box" id="script3">loadstring(game:HttpGet("https://nxtblack.vercel.app/loader/beta.lua"))()</div>
 
             <button onclick="copyCode('script3')">Loadstring kopieren</button>
         </div>
@@ -164,7 +160,7 @@ loadstring(game:HttpGet("https://deine-domain.de/scripts/beta.lua"))()
     </main>
 
     <footer>
-        © 2026 Roblox Scripts | Purple Black Design
+        © 2026 NxtBlack Scripts
     </footer>
 
     <script>
@@ -173,6 +169,8 @@ loadstring(game:HttpGet("https://deine-domain.de/scripts/beta.lua"))()
 
             navigator.clipboard.writeText(code).then(() => {
                 alert("Loadstring wurde kopiert!");
+            }).catch(() => {
+                alert("Kopieren fehlgeschlagen.");
             });
         }
     </script>
